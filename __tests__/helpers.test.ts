@@ -1,0 +1,21 @@
+import {capitalize, truncate} from '../src/utils/helpers';
+
+describe('capitalize', () => {
+  it('capitalizes the first letter', () => {
+    expect(capitalize('hello')).toBe('Hello');
+  });
+
+  it('returns empty string unchanged', () => {
+    expect(capitalize('')).toBe('');
+  });
+});
+
+describe('truncate', () => {
+  it('truncates long strings with ellipsis', () => {
+    expect(truncate('Hello World', 5)).toBe('Hello...');
+  });
+
+  it('returns short strings unchanged', () => {
+    expect(truncate('Hi', 5)).toBe('Hi');
+  });
+});
