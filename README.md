@@ -59,9 +59,9 @@ Now that you have successfully run the app, let's modify it.
 
 You've successfully run and modified your React Native App. :partying_face:
 
-exension shortcuts
-- rnfs
-- rnfes |- react native function with exported stylesheet
+### Editor Extension Shortcuts
+- `rnfs` - react native functional component
+- `rnfes` - react native function with exported stylesheet
 
 ## React Native Folder Structure
 MyApp/
