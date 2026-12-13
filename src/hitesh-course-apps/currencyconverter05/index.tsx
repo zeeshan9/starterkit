@@ -30,15 +30,6 @@ const CurrencyConverter = (): JSX.Element => {
   const [targetCurrency, setTargetCurrency] = useState('')
   
   const buttonPressed = (targetValue: Currency) => {
-    if (!inputValue) {
-      // return Snackbar.show({
-      //   text: "Enter a value to convert",
-      //   backgroundColor: "#EA7773",
-      //   textColor: "#000000",
-      //   duration: Snackbar.LENGTH_SHORT
-      // })
-    }
-
     const inputAmount = parseFloat(inputValue)
     if (!isNaN(inputAmount)) {
       const convertedValue = inputAmount * targetValue.value
