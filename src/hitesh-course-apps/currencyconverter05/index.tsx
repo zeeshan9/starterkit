@@ -37,12 +37,12 @@ const CurrencyConverter = (): JSX.Element => {
       setResultValue(result)
       setTargetCurrency(targetValue.name)
     } else {
-      // return Snackbar.show({
-      //   text: "NOt a valid number to convert",
-      //   backgroundColor: "#F4BE2C",
-      //   textColor: "#000000",
-      //   duration: Snackbar.LENGTH_LONG
-      // })
+      Snackbar.show({
+        text: "Not a valid number to convert",
+        backgroundColor: "#F4BE2C",
+        textColor: "#000000",
+        duration: Snackbar.LENGTH_LONG
+      })
     }
   }
 
