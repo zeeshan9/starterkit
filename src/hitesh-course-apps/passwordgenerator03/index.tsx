@@ -45,6 +45,12 @@ export default function PasswordGenerator03() {
       characterList += specialChars
     }
 
+    if (!characterList) {
+      setPassword('')
+      setIsPassGenerated(false)
+      return
+    }
+
     const passwordResult = createPassword(characterList, passwordLength )
 
     setPassword(passwordResult)
