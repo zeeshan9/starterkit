@@ -3,10 +3,11 @@ import { Text, View } from 'react-native'
 
 const Splash = ({navigation}: any) => {
     useEffect(() => {
-        setTimeout(() => {
+        const timer = setTimeout(() => {
             navigation.navigate('Parent')
-        }, 2000) 
-    })
+        }, 2000)
+        return () => clearTimeout(timer)
+    }, [navigation])
   return (
     <View>
       {/* Splash Screen */}
