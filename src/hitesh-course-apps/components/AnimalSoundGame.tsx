@@ -24,6 +24,11 @@ export default function AnimalSoundsGame() {
 
   const playSound = async (sound: any) => {
     const { sound: playbackObject } = await Audio.Sound.createAsync(sound);
+    playbackObject.setOnPlaybackStatusUpdate((status: any) => {
+      if (status.isLoaded && status.didJustFinish) {
+        playbackObject.unloadAsync();
+      }
+    });
     await playbackObject.playAsync();
   };
 
