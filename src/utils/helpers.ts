@@ -5,5 +5,5 @@ export const capitalize = (value: string): string => {
 
 export const truncate = (value: string, maxLength: number): string => {
   if (!value || value.length <= maxLength) return value;
-  return `${value.slice(0, maxLength).trimEnd()}...`;
+  return `${value.slice(0, Math.max(0, maxLength)).trimEnd()}...`;
 };
