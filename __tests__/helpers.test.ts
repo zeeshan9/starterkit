@@ -26,4 +26,8 @@ describe('truncate', () => {
   it('trims trailing whitespace before appending the ellipsis', () => {
     expect(truncate('Hello World', 6)).toBe('Hello...');
   });
+
+  it('treats a negative maxLength like zero', () => {
+    expect(truncate('Hello World', -3)).toBe('...');
+  });
 });
