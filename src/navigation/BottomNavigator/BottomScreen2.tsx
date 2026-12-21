@@ -28,7 +28,6 @@ export default function BottomScreen2() {
           pagingEnabled
           onScroll={e => {
             const x = e.nativeEvent.contentOffset.x;
-            console.log(x / width - 50);
             setCurrentIndex(Number((x / (width - 50)).toFixed(0)));
           }}
           horizontal
