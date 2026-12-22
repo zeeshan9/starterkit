@@ -87,7 +87,6 @@ export default function PasswordGenerator03() {
        initialValues={{ passwordLength: '' }}
        validationSchema={PasswordSchema}
        onSubmit={ values => {
-        console.log(values);
         generatePasswordString(+values.passwordLength) 
        }}
      >
