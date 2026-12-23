@@ -20,6 +20,19 @@ describe('isValidEmail', () => {
   it('rejects an email whose domain has no dot', () => {
     expect(isValidEmail('user@example')).toBe(false);
   });
+
+  it('rejects domains with consecutive dots', () => {
+    expect(isValidEmail('user@example..com')).toBe(false);
+  });
+
+  it('rejects domains with a leading or trailing dot', () => {
+    expect(isValidEmail('user@.example.com')).toBe(false);
+    expect(isValidEmail('user@example.com.')).toBe(false);
+  });
+
+  it('accepts multi-label domains', () => {
+    expect(isValidEmail('user@mail.example.co.uk')).toBe(true);
+  });
 });
 
 describe('isNotEmpty', () => {
