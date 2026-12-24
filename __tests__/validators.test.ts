@@ -30,6 +30,16 @@ describe('isValidEmail', () => {
     expect(isValidEmail('user@example.com.')).toBe(false);
   });
 
+  it('rejects local parts with leading, trailing or consecutive dots', () => {
+    expect(isValidEmail('a..b@example.com')).toBe(false);
+    expect(isValidEmail('.a@example.com')).toBe(false);
+    expect(isValidEmail('a.@example.com')).toBe(false);
+  });
+
+  it('accepts dotted local parts', () => {
+    expect(isValidEmail('first.last@example.com')).toBe(true);
+  });
+
   it('accepts multi-label domains', () => {
     expect(isValidEmail('user@mail.example.co.uk')).toBe(true);
   });
