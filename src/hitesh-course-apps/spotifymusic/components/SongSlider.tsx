@@ -2,6 +2,7 @@ import Slider from '@react-native-community/slider';
 import React from 'react'
 import { View, StyleSheet, Text } from 'react-native';
 import {useProgress} from 'react-native-track-player'
+import {formatTime} from '../../../utils/helpers'
 
 const SongSlider = () =>  {
     const {position, duration} = useProgress()
@@ -18,10 +19,10 @@ const SongSlider = () =>  {
         />
         <View style={styles.timeContainer}>
             <Text style={styles.time}>
-                {new Date(position*1000).toISOString().substring(15, 19)}
+                {formatTime(position)}
             </Text>
             <Text style={styles.time}>
-                {new Date((duration-position)*1000).toISOString().substring(15, 19)}
+                {formatTime(duration - position)}
             </Text>
         </View>
     </View>

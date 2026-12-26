@@ -1,4 +1,4 @@
-import {capitalize, truncate} from '../src/utils/helpers';
+import {capitalize, truncate, formatTime} from '../src/utils/helpers';
 
 describe('capitalize', () => {
   it('capitalizes the first letter', () => {
@@ -29,5 +29,26 @@ describe('truncate', () => {
 
   it('treats a negative maxLength like zero', () => {
     expect(truncate('Hello World', -3)).toBe('...');
+  });
+});
+
+describe('formatTime', () => {
+  it('formats seconds as m:ss', () => {
+    expect(formatTime(0)).toBe('0:00');
+    expect(formatTime(205)).toBe('3:25');
+  });
+
+  it('keeps both minute digits for tracks of 10 minutes or longer', () => {
+    expect(formatTime(625)).toBe('10:25');
+    expect(formatTime(3725)).toBe('62:05');
+  });
+
+  it('floors fractional seconds', () => {
+    expect(formatTime(59.9)).toBe('0:59');
+  });
+
+  it('treats negative and non-finite values as zero', () => {
+    expect(formatTime(-5)).toBe('0:00');
+    expect(formatTime(NaN)).toBe('0:00');
   });
 });
