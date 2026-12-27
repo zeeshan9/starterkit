@@ -34,7 +34,7 @@ const ProductItem = ({product}: ProductProps) => {
                     ₹{product.discountPrice.toLocaleString()}
                 </Text>
                 <Text style={styles.offerPercentage}>
-                    %{product.offerPercentage} off
+                    {product.offerPercentage}% off
                 </Text>
         </View>
       </View>
