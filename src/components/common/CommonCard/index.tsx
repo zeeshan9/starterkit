@@ -46,7 +46,7 @@ const CommonCard = ({
             {title}
           </Text>
         </View>
-        {count && (
+        {!!count && (
           <View
             style={{
               backgroundColor: newColor ? newColor : bgColor ? bgColor : '#fff',
