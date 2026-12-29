@@ -62,7 +62,7 @@ const CurrencyConverter = (): JSX.Element => {
             placeholder='Enter amount in Rupees'
             />
           </View>
-          {resultValue && (
+          {!!resultValue && (
             <Text style={styles.resultTxt} >
               {resultValue}
             </Text>
