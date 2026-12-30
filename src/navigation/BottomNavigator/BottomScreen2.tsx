@@ -64,6 +64,7 @@ export default function BottomScreen2() {
         {data.map((item, index) => {
           return (
             <View
+              key={index}
               style={{
                 width: currentIndex == index ? 50 : 8,
                 height: currentIndex == index ? 10 : 8,
