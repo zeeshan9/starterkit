@@ -134,15 +134,3 @@ const styles = StyleSheet.create({
 
 
 export default Details
-
-    // <Button
-    //   title='Go to Home'
-    //   // onPress={() => navigation.navigate("Home")}
-    //   onPress={() => navigation.goBack()}
-    //   />
-    //   <Button
-    //   title='Go back to first scren'
-     
-    //   // onPress={() => navigation.pop(2)}
-    //   onPress={() => navigation.popToTop()}
-    //   />
