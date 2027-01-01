@@ -58,7 +58,7 @@ const CurrencyConverter = (): JSX.Element => {
             value={inputValue}
             clearButtonMode='always' //only for iOS
             onChangeText={setInputValue}
-            keyboardType='number-pad'
+            keyboardType='decimal-pad'
             placeholder='Enter amount in Rupees'
             />
           </View>
